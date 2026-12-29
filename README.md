@@ -15,17 +15,32 @@ A private CSV quality desk for analysts, students and everyday spreadsheet users
 
 ![Desktop example audit using synthetic records](docs/02-audit.png)
 
-<details><summary>Mobile layout and empty workspace</summary>
+*Actual desktop workspace using synthetic records.*
 
-![Mobile sample audit](docs/03-mobile.png)
-
-![Empty workspace](docs/01-overview.png)
-
-</details>
+| Mobile audit | Empty workspace |
+| --- | --- |
+| <img src="docs/03-mobile.png" alt="Mobile sample audit" width="320"> | ![Empty workspace](docs/01-overview.png) |
 
 ## What it solves
 
 A spreadsheet export may look fine yet contain inconsistent quoting, incomplete rows, duplicates or mixed types. DataClear reads a UTF-8 file or pasted table entirely inside the browser, checks these common problems, and produces a value-free report. Unlike sharing a sample of the original spreadsheet, the anonymous JSON and Markdown exports describe only counts and positions.
+
+## Who it is for
+
+| Audience | What to do with DataClear |
+| --- | --- |
+| Data analysts | Review raw exports before downstream reporting and identify common structural problems. |
+| Students and educators | Practice dataset inspection with the fictional sample, understand mixed types, and spot malformed records. |
+| Spreadsheet users and operations teams | Check shared CSV or TSV exports and hand off issue counts and positions without exposing source values or labels. |
+
+## Try a complete audit
+
+1. Open the live demo and click **Try sample data**, or choose a local UTF-8 CSV/TSV file.
+2. Select the delimiter/header setting if needed and run the audit.
+3. Inspect duplicate rows, missing cells, width mismatches and mixed-type findings; reveal local data only when you choose.
+4. Download a value-free JSON or Markdown report for follow-up, then clear the workspace when finished.
+
+DataClear reports issues; it does not automatically repair source data or guarantee that all sensitive identifiers have been discovered.
 
 ## Features
 
