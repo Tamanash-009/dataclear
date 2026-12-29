@@ -1,6 +1,6 @@
 {
   "name": "DataClear recovery",
-  "status": "33 model checks passed; static build passed; 31 Chromium browser checks passed; 3 real screenshots",
+  "status": "33 model checks passed; static build passed; 31 Chromium browser checks passed; 3 real screenshots; axe 3 scans zero violations; public asset parity and signed-out live sample/JSON passed",
   "files": [
     {
       "path": ".gitignore",
@@ -9,8 +9,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "4df5f8d53897f9a0a03d2d1289a8cb4e244323c70a7c314afb9c3dab9d0dd76f",
-      "bytes": 4125
+      "sha256": "31f36899d5efd0e80f1d135b781fc7be8835d14efbd7dca529306e43d2943dde",
+      "bytes": 4570
     },
     {
       "path": "build.mjs",

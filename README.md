@@ -9,6 +9,8 @@ A private CSV quality desk for analysts, students and everyday spreadsheet users
 
 </div>
 
+**[Open the live demo](https://dataclear-zeta.vercel.app/)**
+
 ## Preview
 
 ![Desktop example audit using synthetic records](docs/02-audit.png)
@@ -65,7 +67,7 @@ This is a freshly reconstructed release, not a bit-for-bit copy of a prior works
 
 The production bundle passed 31 actual Chromium browser assertions: sample metrics, real file import and size rejection, masked preview, hostile-markup rendering, actual JSON/Markdown downloads checked for missing source values and labels, reset/invalidation, private-data lifetime, cold offline audit and 320/390/768 px layouts without document overflow. The screenshots above were captured from this actual build using synthetic input. Reproduce with `npm run preview` plus `python tests/browser.py` after installing Playwright's Chromium, or set `CHROMIUM_EXECUTABLE`.
  
-Physical-device installation, other browsers and a deployed URL have not been verified.
+The public production demo returned HTTP 200; all nine static assets matched the tested local build byte-for-byte. A fresh browser context verified the sample audit and actual redacted JSON download on the live site. The offline flow was verified locally; physical-device installation and public cold-offline behavior remain unverified. Three automated axe scans found zero WCAG rule violations (empty, populated, mobile); this is not a full accessibility certification.
 
 ## Privacy and limitations
 
