@@ -1,0 +1,74 @@
+<div align="center">
+
+<img src="public/icon-192.png" alt="DataClear icon" width="80">
+
+# DataClear
+
+**Clear data. Clear decisions.**  
+A private CSV quality desk for analysts, students and everyday spreadsheet users.
+
+</div>
+
+## Preview
+
+![Desktop example audit using synthetic records](docs/02-audit.png)
+
+<details><summary>Mobile layout and empty workspace</summary>
+
+![Mobile sample audit](docs/03-mobile.png)
+
+![Empty workspace](docs/01-overview.png)
+
+</details>
+
+## What it solves
+
+A spreadsheet export may look fine yet contain inconsistent quoting, incomplete rows, duplicates or mixed types. DataClear reads a UTF-8 file or pasted table entirely inside the browser, checks these common problems, and produces a value-free report. Unlike sharing a sample of the original spreadsheet, the anonymous JSON and Markdown exports describe only counts and positions.
+
+## Features
+
+- Comma, semicolon and tab separators; optional first-row labels.
+- RFC-style quoting, embedded line breaks, escaped quote handling and explicit malformed-record diagnostics.
+- Record counts, exact duplicate detection, blank cells, header issues, width mismatches, simple type profiles and potential identifier flags.
+- Default-masked record preview; explicit reveal, clear and invalidation after edits.
+- Anonymous downloads with column positions and record line numbers only, never the source filename, field labels or cell values.
+- Responsive workspace, real file input, accessible labels, keyboard navigation and installable offline web-app shell.
+
+## Quick start
+
+Requires Node.js 20+ and Python 3; no application dependencies, paid API or database.
+
+```bash
+npm test
+npm run build
+npm run preview
+```
+
+Open `http://localhost:4171`, load a file or click **Try sample data**, inspect the findings, and export either report format. Vercel recognizes the included build command and `dist` output as a static deployment.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Local CSV or pasted text] --> B[Bounded parser]
+  B --> C[Quality rules]
+  C --> D[Masked local preview]
+  C --> E[Value-free JSON/Markdown]
+  F[Service worker] --> G[App shell only]
+```
+
+`public/model.mjs` implements the parser and audit rules independently of the browser. `public/app.mjs` controls the local form, safe text rendering, masked preview and downloads. The service worker caches only static app assets; it never stores uploaded files, report data or cell values.
+
+## Verification
+
+This is a freshly reconstructed release, not a bit-for-bit copy of a prior workspace. 33 model tests pass; the dependency-free static build succeeds. Tests cover quote/record boundaries, UTF-8 BOM, row width, empty cells, duplicate/header checks, limits, value-free exports and malformed input.
+
+The production bundle passed 31 actual Chromium browser assertions: sample metrics, real file import and size rejection, masked preview, hostile-markup rendering, actual JSON/Markdown downloads checked for missing source values and labels, reset/invalidation, private-data lifetime, cold offline audit and 320/390/768 px layouts without document overflow. The screenshots above were captured from this actual build using synthetic input. Reproduce with `npm run preview` plus `python tests/browser.py` after installing Playwright's Chromium, or set `CHROMIUM_EXECUTABLE`.
+ 
+Physical-device installation, other browsers and a deployed URL have not been verified.
+
+## Privacy and limitations
+
+No uploads, accounts, telemetry, API keys, storage of input, or payment service. Clear removes the working table and report from the current tab; reloading resets it. Exports can still reveal the structure of a dataset and issue positions, so review their contents before sharing.
+
+The size limit is 2 MiB, with no more than 20,000 data records and 250 fields. Type and identifier indicators are heuristic, not proof of personal-data discovery or anonymization. Width and malformed records are excluded from field-count statistics; exact duplicate rows are counted among correctly parsed rows. This is a lightweight audit workbench, not a replacement for SQL validation or compliance review.
